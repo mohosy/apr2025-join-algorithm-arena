@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join Algorithm Arena</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <h1>Join Algorithm Arena</h1>
+      <p>Compare nested-loop, hash-join, and sort-merge join mechanics with step-level instrumentation.</p>
+    </header>
+
+    <section class="controls">
+      <label>
+        Algorithm
+        <select id="algo">
+          <option value="nested">Nested Loop Join</option>
+          <option value="hash">Hash Join</option>
+          <option value="merge">Sort-Merge Join</option>
+        </select>
+      </label>
+      <label>Rows <input id="rows" type="range" min="6" max="24" value="14" /></label>
+      <label>Key Range <input id="keys" type="range" min="3" max="12" value="6" /></label>
+      <label>Speed <input id="speed" type="range" min="1" max="100" value="60" /></label>
+      <button id="regenerate">Regenerate Tables</button>
+      <button id="step">Step</button>
+      <button id="run">Run</button>
+      <button id="reset">Reset</button>
+      <span id="status">Ready</span>
+    </section>
+
+    <canvas id="arena" width="1120" height="600"></canvas>
+
+    <section id="metrics" class="metrics"></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
